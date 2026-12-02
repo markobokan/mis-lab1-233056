@@ -9,13 +9,13 @@ class ExamListScreen extends StatelessWidget {
 
   final List<Exam> exams = [
     Exam(
-      subject: 'Напредно програмирање',
-      dateTime: DateTime(2026, 12, 10, 10, 0),
+      subject: 'Менаџмент информациски системи',
+      dateTime: DateTime(2026, 11, 20, 10, 0),
       rooms: ['Лабораторија 1', 'Лабораторија 2'],
     ),
     Exam(
       subject: 'Бази на податоци',
-      dateTime: DateTime(2026, 12, 12, 12, 0),
+      dateTime: DateTime(2026, 11, 25, 12, 0),
       rooms: ['Амфитеатар 1'],
     ),
     Exam(
@@ -29,22 +29,22 @@ class ExamListScreen extends StatelessWidget {
       rooms: ['Амфитеатар 2'],
     ),
     Exam(
-      subject: 'Софтверско тестирање',
+      subject: 'Тестирање на софтвер',
       dateTime: DateTime(2026, 12, 20, 10, 0),
       rooms: ['Лабораторија 1'],
     ),
     Exam(
-      subject: 'Математика',
+      subject: 'Мобилни информациски системи',
       dateTime: DateTime(2026, 12, 22, 12, 0),
       rooms: ['Амфитеатар 1', 'Амфитеатар 2'],
     ),
     Exam(
-      subject: 'Алгоритми и податочни структури',
+      subject: 'Софтверско инженерство',
       dateTime: DateTime(2026, 12, 25, 9, 0),
       rooms: ['Лабораторија 2'],
     ),
     Exam(
-      subject: 'Компјутерски мрежи',
+      subject: 'Медиуми и комуникации',
       dateTime: DateTime(2026, 12, 28, 11, 0),
       rooms: ['Амфитеатар 3'],
     ),
@@ -54,7 +54,7 @@ class ExamListScreen extends StatelessWidget {
       rooms: ['Лабораторија 3'],
     ),
     Exam(
-      subject: 'Информациски системи',
+      subject: 'Дигитално процесирање на слика',
       dateTime: DateTime(2027, 1, 10, 12, 0),
       rooms: ['Амфитеатар 2'],
     ),
@@ -96,9 +96,12 @@ class ExamListScreen extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Chip(
-              avatar: const Icon(Icons.school),
-              label: Text('Вкупно испити: ${sortedExams.length}'),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text('Вкупно испити: '),
+                Badge(label: Text('${sortedExams.length}'), largeSize: 28),
+              ],
             ),
           ),
         ],
